@@ -1,0 +1,14 @@
+services:
+  vaaniqc:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+      - vaaniqc_node_modules:/app/node_modules
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_DEMO_MODE=true
+volumes:
+  vaaniqc_node_modules:
